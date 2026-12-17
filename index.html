@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zehra Türkarslan | Sosyal Hizmetler Portfolyosu</title>
+  <style>
+    :root {
+      --bg-blush: #fff5f8;
+      --surface-card: #ffffff;
+      --pink-soft: #fde2eb;
+      --pink-accent: #d96b94;
+      --pink-deep: #9e3b62;
+      --text-main: #2d1e24;
+      --text-muted: #6c535d;
+      --border-soft: #f5d0de;
+      --shadow-soft: 0 10px 30px rgba(158, 59, 98, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #fff0f5 0%, var(--bg-blush) 45%, #ffffff 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--pink-deep);
+      letter-spacing: 0.2px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--pink-accent);
+      color: #ffffff;
+    }
+
+    .hero {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .profile-box {
+      width: 180px;
+      height: 180px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--pink-soft);
+      border: 3px solid #ffe4ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .profile-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fallback-badge {
+      display: none;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.85rem;
+      color: var(--pink-deep);
+      font-weight: 600;
+    }
+
+    .profile-box.is-missing img {
+      display: none;
+    }
+
+    .profile-box.is-missing .fallback-badge {
+      display: block;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--pink-accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--pink-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-secondary:hover {
+      background: #fad2e1;
+    }
+
+    section.panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--pink-deep);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: #fff9fb;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .info-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .photo-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff9fb;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(158, 59, 98, 0.12);
+    }
+
+    .photo-thumb {
+      height: 190px;
+      background: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-thumb.is-missing img {
+      display: none;
+    }
+
+    .photo-thumb .fallback-badge {
+      font-size: 0.82rem;
+    }
+
+    .photo-thumb.is-missing .fallback-badge {
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 15, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 820px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      margin: 18px auto 8px;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .lightbox-caption {
+      padding: 12px 20px 20px;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 24px 20px;
+      }
+
+      .profile-box {
+        margin: 0 auto;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">Zehra Türkarslan</div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-tr" type="button" onclick="setLang('tr')">TR</button>
+        <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="profile-box" id="profile-box">
+          <img src="profil.jpg" alt="Zehra Türkarslan" onload="markLoaded(this.parentElement)" onerror="markMissing(this.parentElement, 'profil.jpg')" />
+          <div class="fallback-badge">profil.jpg</div>
+        </div>
+
+        <div>
+          <span class="pill" id="hero-pill">İZÜ Sosyal Hizmetler Öğrencisi</span>
+          <h1 id="hero-title">Zehra Türkarslan</h1>
+          <p class="hero-sub" id="hero-sub">
+            İnsan hakları, toplumsal dayanışma ve saha odaklı sosyal hizmet çalışmalarına gönül vermiş üniversite öğrencisi; Acil Der saha deneyimi ve öğrenci kulübü aktiflikleri.
+          </p>
+          <div class="actions">
+            <a class="btn-primary" id="cv-link" href="zehra-turkarslan-cv.pdf" download>CV İndir (PDF)</a>
+            <a class="btn-secondary" id="field-link" href="#saha">Saha ve Kulüp Çalışmaları</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="saha">
+        <h2 id="exp-heading">Saha ve Kulüp Deneyimleri</h2>
+        <div class="grid-2">
+          <article class="info-card">
+            <h3 id="exp1-title">Acil Der — Saha Çalışması</h3>
+            <p id="exp1-desc">
+              İhtiyaç sahibi bireyler ve ailelerle doğrudan iletişim kurulan saha ziyaretleri, destek süreçlerinin takibi ve dayanışma faaliyetlerinde görev alma.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3 id="exp2-title">Üniversite Kulüp Deneyimleri</h3>
+            <p id="exp2-desc">
+              İZÜ kampüs yaşamında sosyal sorumluluk, farkındalık ve gönüllülük odaklı etkinliklerin planlanması, ekip koordinasyonu ve katılımcı çalışmaları.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 id="gallery-heading">Saha ve Etkinlik Görselleri</h2>
+        <div class="gallery-grid">
+          <div class="photo-card" onclick="openLightbox('is-yeri-1.jpg', getCaption(1))">
+            <div class="photo-thumb">
+              <img src="is-yeri-1.jpg" alt="Acil Der Saha Çalışması 1" onload="markLoaded(this.parentElement)" onerror="markMissing(this.parentElement, 'is-yeri-1.jpg')" />
+              <div class="fallback-badge">is-yeri-1.jpg</div>
+            </div>
+            <div class="photo-caption" id="cap-1">Acil Der Saha Çalışması — Görsel 1</div>
+          </div>
+
+          <div class="photo-card" onclick="openLightbox('is-yeri-2.jpg', getCaption(2))">
+            <div class="photo-thumb">
+              <img src="is-yeri-2.jpg" alt="Saha ve Kulüp Çalışması 2" onload="markLoaded(this.parentElement)" onerror="markMissing(this.parentElement, 'is-yeri-2.jpg')" />
+              <div class="fallback-badge">is-yeri-2.jpg</div>
+            </div>
+            <div class="photo-caption" id="cap-2">Saha ve Kulüp Çalışması — Görsel 2</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer-text">Zehra Türkarslan • Sosyal Hizmetler Portfolyosu</footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" type="button" aria-label="Close" onclick="closeLightbox(event)">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const copy = {
+      tr: {
+        title: "Zehra Türkarslan | Sosyal Hizmetler Portfolyosu",
+        pill: "İZÜ Sosyal Hizmetler Öğrencisi",
+        sub: "İnsan hakları, toplumsal dayanışma ve saha odaklı sosyal hizmet çalışmalarına gönül vermiş üniversite öğrencisi; Acil Der saha deneyimi ve öğrenci kulübü aktiflikleri.",
+        cv: "CV İndir (PDF)",
+        fieldLink: "Saha ve Kulüp Çalışmaları",
+        expHeading: "Saha ve Kulüp Deneyimleri",
+        exp1Title: "Acil Der — Saha Çalışması",
+        exp1Desc: "İhtiyaç sahibi bireyler ve ailelerle doğrudan iletişim kurulan saha ziyaretleri, destek süreçlerinin takibi ve dayanışma faaliyetlerinde görev alma.",
+        exp2Title: "Üniversite Kulüp Deneyimleri",
+        exp2Desc: "İZÜ kampüs yaşamında sosyal sorumluluk, farkındalık ve gönüllülük odaklı etkinliklerin planlanması, ekip koordinasyonu ve katılımcı çalışmaları.",
+        galleryHeading: "Saha ve Etkinlik Görselleri",
+        cap1: "Acil Der Saha Çalışması — Görsel 1",
+        cap2: "Saha ve Kulüp Çalışması — Görsel 2",
+        footer: "Zehra Türkarslan • Sosyal Hizmetler Portfolyosu"
+      },
+      en: {
+        title: "Zehra Türkarslan | Social Work Portfolio",
+        pill: "IGU Social Work Student",
+        sub: "University student dedicated to human rights, community solidarity, and field-focused social work, bringing Acil Der field experience and active student club involvement.",
+        cv: "Download CV (PDF)",
+        fieldLink: "Field & Club Experience",
+        expHeading: "Field & Club Experience",
+        exp1Title: "Acil Der — Field Work",
+        exp1Desc: "Participating in field visits engaging directly with individuals and families in need, following support processes, and contributing to solidarity initiatives.",
+        exp2Title: "University Club Experience",
+        exp2Desc: "Planning social responsibility, awareness, and volunteering activities on campus, coordinating teams, and leading community engagement.",
+        galleryHeading: "Field & Activity Gallery",
+        cap1: "Acil Der Field Work — Photo 1",
+        cap2: "Field & Club Work — Photo 2",
+        footer: "Zehra Türkarslan • Social Work Portfolio"
+      }
+    };
+
+    let currentLang = "tr";
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-tr").classList.toggle("active", lang === "tr");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      const t = copy[lang];
+      document.title = t.title;
+      document.getElementById("hero-pill").textContent = t.pill;
+      document.getElementById("hero-sub").textContent = t.sub;
+      document.getElementById("cv-link").textContent = t.cv;
+      document.getElementById("field-link").textContent = t.fieldLink;
+      document.getElementById("exp-heading").textContent = t.expHeading;
+      document.getElementById("exp1-title").textContent = t.exp1Title;
+      document.getElementById("exp1-desc").textContent = t.exp1Desc;
+      document.getElementById("exp2-title").textContent = t.exp2Title;
+      document.getElementById("exp2-desc").textContent = t.exp2Desc;
+      document.getElementById("gallery-heading").textContent = t.galleryHeading;
+      document.getElementById("cap-1").textContent = t.cap1;
+      document.getElementById("cap-2").textContent = t.cap2;
+      document.getElementById("footer-text").textContent = t.footer;
+    }
+
+    function getCaption(num) {
+      return num === 1 ? copy[currentLang].cap1 : copy[currentLang].cap2;
+    }
+
+    function markLoaded(el) {
+      if (el) el.classList.remove("is-missing");
+    }
+
+    function markMissing(el, filename) {
+      if (!el) return;
+      el.classList.add("is-missing");
+      const badge = el.querySelector(".fallback-badge");
+      if (badge) badge.textContent = filename;
+    }
+
+    function openLightbox(src, caption) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightbox-img");
+      const cap = document.getElementById("lightbox-caption");
+      img.src = src;
+      img.alt = caption;
+      cap.textContent = caption;
+      lb.classList.add("open");
+    }
+
+    function closeLightbox(event) {
+      const lb = document.getElementById("lightbox");
+      if (event.target === lb || event.target.classList.contains("lightbox-close")) {
+        lb.classList.remove("open");
+      }
+    }
+  </script>
+</body>
+</html>
